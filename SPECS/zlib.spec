@@ -1,7 +1,7 @@
 Summary: The compression and decompression library
 Name: zlib
 Version: 1.2.7
-Release: 21%{?dist}
+Release: 21.1%{?dist}
 # /contrib/dotzlib/ have Boost license
 License: zlib and Boost
 Group: System Environment/Libraries
@@ -23,6 +23,7 @@ Patch6: zlib-1.2.7-CVE-2018-25032.patch
 # Patches for CVE-2022-37434
 Patch12: zlib-1.2.7-cve-2022-37434.patch
 Patch13: zlib-1.2.7-cve-2022-37434_2.patch
+Patch14: CVE-2016-9840.patch
 
 
 BuildRequires: automake, autoconf, libtool
@@ -86,6 +87,7 @@ mv ChangeLog.tmp ChangeLog
 %patch6 -p1
 %patch12 -p1
 %patch13 -p1
+%patch14 -p1
 
 %build
 %ifarch ppc64 ppc64le
@@ -149,6 +151,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_libdir}/pkgconfig/minizip.pc
 
 %changelog
+* Tue Oct 21 2025 Pratham Patel <ppatel@ciq.com> - 1.2.7-21.1
+- Fix CVE-2016-9840
+
 * Mon Jan 30 2023 Lukas Javorsky <ljavorsk@redhat.com> - 1.2.7-21
 - Fix heap-based buffer over-read or buffer overflow in inflate in inflate.c
 - Resolves: CVE-2022-37434
